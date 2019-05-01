@@ -88,3 +88,32 @@ void OnClick ()
 }
 
 ```
+
+## Channel ID
+
+```
+void OnEnable ()
+	{
+		TNManager.onJoinChannel += OnJoinChannel;
+		TNManager.onLeaveChannel += OnLeaveChannel;
+	}
+
+	void OnDisable ()
+	{
+		TNManager.onJoinChannel -= OnJoinChannel;
+		TNManager.onLeaveChannel -= OnLeaveChannel;
+	}
+
+	void OnJoinChannel (int channelID, bool success, string error)
+	{
+		if (enabled && success && !TNManager.canUseUDP)
+		{
+			if (Application.platform == RuntimePlatform.Android ||
+				Application.platform == RuntimePlatform.IPhonePlayer ||
+				target == Target.Everywhere)
+			{
+				TNManager.noDelay = true;
+			}
+		}
+	}
+```
