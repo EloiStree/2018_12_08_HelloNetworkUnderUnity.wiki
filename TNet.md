@@ -1,4 +1,5 @@
 Buy/Download: [Tasharen Network](https://assetstore.unity.com/packages/tools/network/networking-and-serialization-tools-tnet-3-56798)   
+[Discord](https://discordapp.com/invite/tasharen) - [Forum](http://www.tasharen.com/forum/index.php)
 Creator of TNet: [Michael Lyashenko](https://www.youtube.com/channel/UCQGZdUwzE8gmvgjomZSNFJg)   
 Search: [Youtube](https://www.youtube.com/results?search_query=tnet+Unity), [Google]()
 
@@ -116,4 +117,61 @@ void OnEnable ()
 			}
 		}
 	}
+```
+
+
+# Chat
+
+``` cs
+TNManager.onJoinChannel += OnJoinChannel;
+		TNManager.onPlayerJoin += OnPlayerJoin;
+		TNManager.onPlayerLeave += OnPlayerLeave;
+		TNManager.onRenamePlayer += OnRenamePlayer;
+		TNManager.onSetServerData += OnSetServerData;
+		TNManager.onSetChannelData += OnSetChannelData;
+
+TNManager.GetPlayers(channelID);  
+ TNManager.playerID  
+```
+
+
+# Update
+
+``` cs
+
+Update ()
+{	
+// Only the player that actually owns this car should be controlling it
+   if (!tno.isMine) return;
+	// Objects get marked as destroyed while being transferred from one channel to another
+		if (tno.hasBeenDestroyed) return;
+// Don't send updates more than 20 times per second
+		if (delta > 0.05f)
+		{	
+
+				tno.Send("SetAxis", Target.OthersSaved, mInput);
+
+			tno.Send("SetRB", Target.OthersSaved, mRb.position, mRb.rotation, mRb.velocity, mRb.angularVelocity);
+	}
+/// <summary>
+	/// RFC for the input will be called several times per second.
+	/// </summary>
+
+	[RFC]
+	protected void SetAxis (Vector2 v) { mInput = v; }
+
+	/// <summary>
+	/// RFC for the rigidbody will be called once per second by default.
+	/// </summary>
+
+	[RFC]
+	protected void SetRB (Vector3 pos, Quaternion rot, Vector3 vel, Vector3 angVel)
+	{
+		mRb.position = pos;
+		mRb.rotation = rot;
+		mRb.velocity = vel;
+		mRb.angularVelocity = angVel;
+	}
+
+
 ```
