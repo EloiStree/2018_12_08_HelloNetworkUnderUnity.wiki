@@ -48,5 +48,43 @@ public class ColoredObject : TNBehaviour
 		tno.Send("OnColor", Target.AllSaved, color);
 	}
 }
+```
+
+
+# Create Object
+
+```
+void OnClick ()
+	{
+	// ...
+		// Create the object using a custom creation function defined below.
+		// Note that passing "channelID" is optional. If you don't pass anything, TNet will pick one for you.
+		TNManager.Instantiate(channelID, "ColoredObject", prefabName, true, pos, rot, color, autoDestroyDelay);
+	}
+
+	/// <summary>
+	/// RCCs (Remote Creation Calls) allow you to pass arbitrary amount of parameters to the object you are creating.
+	/// TNManager will call this function, passing a prefab to it that you should then instantiate.
+	/// </summary>
+
+	[RCC]
+	static GameObject ColoredObject (GameObject prefab, Vector3 pos, Quaternion rot, Color c, float autoDestroyDelay)
+	{
+		// Instantiate the prefab
+		GameObject go = prefab.Instantiate();
+
+		// Set the position and rotation based on the passed values
+		Transform t = go.transform;
+		t.position = pos;
+		t.rotation = rot;
+
+		// Set the renderer's color as well
+		go.GetComponentInChildren<Renderer>().material.color = c;
+
+		// Destroy the object after enough time has passed
+		if (autoDestroyDelay > 0f) go.DestroySelf(autoDestroyDelay);
+		return go;
+	}
+}
 
 ```
