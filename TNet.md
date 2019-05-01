@@ -53,7 +53,7 @@ public class ColoredObject : TNBehaviour
 
 # Create Object
 
-```
+``` cs
 void OnClick ()
 	{
 	// ...
