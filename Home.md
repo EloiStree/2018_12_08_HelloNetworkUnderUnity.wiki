@@ -1,3 +1,5 @@
+PS: Learn Network for Unity is not hard. But it is so a pain in the ass... And worst if you want to use it in game jam. So this Wiki should be a start tutorial for me when I want to do quick network game.
+
 You are looking for Unity Network solution.
 
 Here is a list of what I have used in the past.
