@@ -2,3 +2,4 @@
 - Create Minecraft server: https://youtu.be/u0fnxSFjhoM
   - https://www.whatismyip.com/
   - https://www.canyouseeme.org/
+- [Unlock FlyBox orange for port forwarding and nat](https://forum.adsl-bc.org/viewtopic.php?f=54&t=96680&sid=06f322e8399a639b9117177b7736b07b&start=20)
