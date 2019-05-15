@@ -1,1 +1,4 @@
 -  PC VS SERVER hardwre: https://youtu.be/ByI1PHMcPJQ
+- Create Minecraft server: https://youtu.be/u0fnxSFjhoM
+  - https://www.whatismyip.com/
+  - https://www.canyouseeme.org/
