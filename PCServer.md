@@ -1,0 +1,1 @@
+-  PC VS SERVER hardwre: https://youtu.be/ByI1PHMcPJQ
